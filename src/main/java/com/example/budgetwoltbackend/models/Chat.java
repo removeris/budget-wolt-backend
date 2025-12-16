@@ -33,4 +33,11 @@ public class Chat {
         this.dateCreated = LocalDate.now();
         this.messages = new ArrayList<>();
     }
+
+    public Chat(String name, String chatText, FoodOrder foodOrder) {
+        this.name = name;
+        this.chatText = chatText;
+        this.dateCreated = LocalDate.now();
+        this.foodOrder = foodOrder;
+    }
 }
