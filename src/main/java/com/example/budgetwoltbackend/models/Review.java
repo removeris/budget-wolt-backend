@@ -1,5 +1,6 @@
 package com.example.budgetwoltbackend.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -15,14 +16,23 @@ public class Review {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    @ManyToOne
-    private BasicUser commentOwner;
-    @ManyToOne
-    private BasicUser feedbackOwner;
-    @ManyToOne
-    private Chat chat;
-    private int rate;
+    private double rate;
     private String text;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnore
+    private BasicUser commentOwner;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnore
+    private BasicUser feedbackOwner;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Restaurant restaurant;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnore
+    private Chat chat;
 
     public Review(String text, BasicUser commentOwner, Chat chat) {
         this.text = text;

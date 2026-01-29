@@ -1,5 +1,6 @@
 package com.example.budgetwoltbackend.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -25,13 +26,18 @@ public class Chat {
     @OneToMany(mappedBy = "chat", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Review> messages;
     @OneToOne (mappedBy = "chat", cascade = CascadeType.ALL)
+    @JsonIgnore
     private FoodOrder foodOrder;
 
     public Chat(String name, FoodOrder foodOrder) {
         this.name = name;
-        this.foodOrder = foodOrder;
         this.dateCreated = LocalDate.now();
         this.messages = new ArrayList<>();
+
+        this.foodOrder = foodOrder;
+        if (foodOrder != null) {
+            foodOrder.setChat(this);
+        }
     }
 
     public Chat(String name, String chatText, FoodOrder foodOrder) {
